@@ -30,7 +30,7 @@ docker run --rm --name bit-ms-chao-local -p 127.0.0.1:8001:8000 bit-ms-chao:loca
 
 Servicio probado con Python, Docker y OpenShift. Despliegue inicial disponible en el proyecto `ebchalacan-dev`, con imagen `ebchalacan/ms-chao:bootstrap` publicada en Docker Hub. Este servicio tiene un Service interno y no tiene Route.
 
-El workflow CI/CD está preparado. Su primera ejecución debe hacerse después de configurar los cuatro secrets de Actions; el resultado final del pipeline aún está pendiente de comprobar.
+El workflow se ejecuta con cada push a `main`. Consulta el resultado de cada ejecución en [GitHub Actions](https://github.com/ebchalacan92/ms-chao-ebchalacan92/actions/workflows/ci-cd.yml). Los cuatro secrets de Actions deben configurarse antes de habilitarlo. CI/CD reemplaza la imagen de arranque por el SHA del commit.
 
 ## CI/CD
 
