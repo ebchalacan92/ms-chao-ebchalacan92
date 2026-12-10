@@ -48,3 +48,5 @@ Configurar en Settings → Secrets and variables → Actions:
 La configuración inicial compartida de esa ServiceAccount está en `bootstrap/github-deployer.yaml`. Solo contiene la definición del recurso, nunca el valor del token. Una vez configurado CI/CD, los siguientes despliegues se hacen mediante push.
 
 El HPA administra entre una y tres réplicas con objetivo de CPU del 80%; el Deployment no fija `replicas`. `maxSurge: 0` limita el consumo durante actualizaciones y puede causar una interrupción breve cuando hay una sola réplica.
+
+Si el Deployment quedó en cero réplicas, el pipeline solicita una antes de esperar el rollout. Cuando ya hay una o más, conserva el escalado del HPA. La recuperación comprueba que siga en cero al ejecutar `oc scale`, para evitar reducir un escalado concurrente.
