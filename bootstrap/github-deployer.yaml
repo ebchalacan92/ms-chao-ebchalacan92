@@ -1,0 +1,33 @@
+# Configuración inicial compartida: aplicar una sola vez en el proyecto existente.
+# Este archivo NO contiene valores de tokens ni pertenece a k8s/.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: github-deployer
+  labels:
+    app.kubernetes.io/part-of: proyecto-final
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: github-deployer-edit
+  labels:
+    app.kubernetes.io/part-of: proyecto-final
+subjects:
+  - kind: ServiceAccount
+    name: github-deployer
+    namespace: ebchalacan-dev
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: edit
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: github-deployer-token
+  labels:
+    app.kubernetes.io/part-of: proyecto-final
+  annotations:
+    kubernetes.io/service-account.name: github-deployer
+type: kubernetes.io/service-account-token
